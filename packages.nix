@@ -64,7 +64,6 @@ let
 
     herdr
     opencode
-    pi-coding-agent
   ];
 
   network = [
