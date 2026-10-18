@@ -60,7 +60,14 @@ in {
     file = {
       "${config.xdg.configHome}/herdr/config.toml".source =
         config.lib.file.mkOutOfStoreSymlink "${config.xdg.configHome}/home-manager/config/herdr-config.toml";
-    };
+    } // (let
+      clangdConfig = config.lib.file.mkOutOfStoreSymlink "${config.xdg.configHome}/home-manager/config/clangd.yaml";
+    in if pkgs.stdenv.hostPlatform.isDarwin then {
+      "${config.home.homeDirectory}/Library/Preferences/clangd/config.yaml".source = clangdConfig;
+    }
+    else {
+      "${config.xdg.configHome}/clangd/config.yaml".source = clangdConfig;
+    });
   };
 
   programs = import ./programs.nix {
