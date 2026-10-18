@@ -60,6 +60,10 @@ in {
     file = {
       "${config.xdg.configHome}/herdr/config.toml".source =
         config.lib.file.mkOutOfStoreSymlink "${config.xdg.configHome}/home-manager/config/herdr-config.toml";
+      "${config.home.homeDirectory}/.agents/skills/herdr".source =
+        "${pkgs.herdr}/share/skills/herdr/herdr";
+      "${config.home.homeDirectory}/.agents/skills/hunk-review".source =
+        "${pkgs.hunk}/share/skills/hunk/hunk-review";
     } // (let
       clangdConfig = config.lib.file.mkOutOfStoreSymlink "${config.xdg.configHome}/home-manager/config/clangd.yaml";
     in if pkgs.stdenv.hostPlatform.isDarwin then {
