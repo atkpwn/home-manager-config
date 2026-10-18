@@ -112,6 +112,7 @@ in {
       ".."      = "cd ..";
       "..."     = "cd .. && cd ..";
       clipboard = (if isDarwin then "pbcopy" else "xclip -sel clip");
+      e         = "emacsclient";
       g         = "git";
       gd        = "git diff";
       gdifft    = "GIT_EXTERNAL_DIFF=${pkgs.difftastic}/bin/difft git diff";

@@ -64,6 +64,10 @@ let
 
     herdr
     opencode
+
+    duckdb
+    postgresql
+    sqlite
   ];
 
   network = [
