@@ -63,6 +63,7 @@ let
     iperf
 
     herdr
+    omp
     opencode
 
     duckdb
@@ -144,7 +145,13 @@ let
     deno
     nodejs
 
-    # lean version manager
+    # others
+    shellcheck
+    shfmt
+    texliveFull
+  ];
+
+  prover = [
     elan
     (vscode-with-extensions.override {
       vscodeExtensions = with vscode-extensions; [
@@ -153,11 +160,6 @@ let
         tuttieee.emacs-mcx
       ];
     })
-
-    # others
-    shellcheck
-    shfmt
-    texliveFull
   ];
 
   graphics = [
@@ -223,6 +225,7 @@ basic
 ++ devTools
 ++ network
 ++ programming
+++ prover
 ++ graphics
 ++ media
 ++ misc
