@@ -1,8 +1,6 @@
-{ config, ... }:
-let
+{config, ...}: let
   piConfigHome = "${config.xdg.configHome}/pi";
-in
-{
+in {
   home.file = {
     "${piConfigHome}/AGENTS.md".source =
       config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/AGENTS.md";
@@ -13,5 +11,26 @@ in
   programs.pi-coding-agent = {
     enable = true;
     configDir = "${piConfigHome}";
+    keybindings = {
+      "tui.editor.cursorUp" = ["up" "ctrl+p"];
+      "tui.editor.cursorDown" = ["down" "ctrl+n"];
+      "tui.editor.cursorLeft" = ["left" "ctrl+b"];
+      "tui.editor.cursorRight" = ["right" "ctrl+f"];
+      "tui.editor.cursorWordLeft" = ["alt+left" "alt+b"];
+      "tui.editor.cursorWordRight" = ["alt+right" "alt+f"];
+      "tui.editor.deleteCharForward" = ["delete" "ctrl+d"];
+      "tui.editor.deleteCharBackward" = ["backspace" "ctrl+h"];
+      "tui.input.newLine" = ["shift+enter" "ctrl+j"];
+      "tui.select.up" = ["up" "ctrl+p"];
+      "tui.select.down" = ["down" "ctrl+n"];
+      "tui.select.cancel" = ["escape" "ctrl+c" "ctrl+g"];
+      "tui.altScreen.bottom" = ["super+>" "ctrl+end"];
+      "app.model.cycleForward" = [];
+      "app.model.select" = ["ctrl+'"];
+      "app.models.save" = ["super+s"];
+      "app.thinking.save" = ["super+s"];
+      "app.editor.external" = "ctrl+y";
+      "app.interrupt" = ["escape" "ctrl+g"];
+    };
   };
 }
