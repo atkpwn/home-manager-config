@@ -3,6 +3,7 @@ with pkgs;
 
 let
   basic = [
+    coreutils
     git
     gnupg
     p7zip
@@ -62,6 +63,7 @@ let
     iperf
 
     herdr
+    herdr-desktop
     omp
     opencode
 
@@ -81,17 +83,18 @@ let
   ];
 
   programming = [
+    gnumake
+    just
+    pkg-config
+
     # c/c++
     # ccls
     # gcc
     clang
     cmakeCurses
-    coreutils
     doxygen
     gdb
-    gnumake
     lldb
-    pkg-config
 
     # nix
     alejandra
@@ -104,7 +107,7 @@ let
     # python
     ruff # linter & formatter
     uv
-    (python314.withPackages (ps: with ps; [
+    (python3.withPackages (ps: with ps; [
       matplotlib
       numpy
       pandas
@@ -141,7 +144,6 @@ let
     sqlc
 
     # javascript + typescript
-    deno
     nodejs
 
     # others

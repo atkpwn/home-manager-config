@@ -63,7 +63,6 @@ in {
     initContent = let
       zshConfigEarlyInit = lib.mkOrder 500 ''
         fpath=(${pkgs.zsh-completions}/share/zsh/site-functions $fpath)
-        fpath=(${pkgs.deno}/share/zsh/site-functions $fpath)
         fpath=(${pkgs.gradle-completion}/share/zsh/site-functions $fpath)
         fpath=(${pkgs.pass}/share/zsh/site-functions $fpath)
         fpath=(${pkgs.herdr}/share/zsh/site-functions $fpath)
@@ -197,7 +196,6 @@ in {
   gh = {
     enable = true;
     settings = {
-      editor = "emacsclient";
       git_protocol = "ssh";
       aliases = {
         co  = "pr checkout";
