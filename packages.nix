@@ -3,7 +3,6 @@ with pkgs;
 
 let
   basic = [
-    alacritty
     git
     gnupg
     p7zip

@@ -130,57 +130,6 @@ in {
     };
   };
 
-  alacritty = {
-    enable = true;
-    # see https://github.com/alacritty/alacritty/blob/master/extra/man/alacritty.5.scd
-    settings = {
-      env = { TERM = "xterm-256color"; };
-      cursor = {
-        style.blinking = "On";
-        blink_interval = 500;
-        blink_timeout = 0;
-      };
-      window = {
-        dimensions = {
-          columns = 80;
-          lines = 40;
-        };
-        padding = {
-          x = 2;
-          y = 2;
-        };
-        decorations = (if isDarwin then "Buttonless" else "None");
-        opacity = 0.95;
-        title = "Terminal";
-      };
-      font = let
-        jetbrainsMono = style: {
-          family = defaultFont;
-          inherit style;
-        };
-        in {
-          size        = 16.0;
-          normal      = jetbrainsMono "Regular";
-          bold        = jetbrainsMono "Bold";
-          italic      = jetbrainsMono "Italic";
-          bold_italic = jetbrainsMono "Bold Italic";
-        };
-      scrolling.history = 100000;
-    } //
-    (if isDarwin then {
-      # https://github.com/alacritty/alacritty/wiki/Keyboard-mappings#mac-os-4
-      key_bindings = [
-        { key = "F";     mods = "Command"; chars = "\\u001bf"; }
-        { key = "B";     mods = "Command"; chars = "\\u001bb"; }
-        { key = "Right"; mods = "Command"; chars = "\\u001bf"; }
-        { key = "Left";  mods = "Command"; chars = "\\u001bb"; }
-        { key = "Slash"; mods = "Control"; chars = "\\u007f"; }
-      ];
-    } else {
-      terminal.shell = "${pkgs.zsh}/bin/zsh";
-    });
-  };
-
   ghostty = {
     enable = true;
     enableZshIntegration = true;
