@@ -113,14 +113,16 @@ in {
       clipboard = (if isDarwin then "pbcopy" else "xclip -sel clip");
       e         = "emacsclient";
       g         = "git";
-      gd        = "git diff";
-      gdifft    = "GIT_EXTERNAL_DIFF=${pkgs.difftastic}/bin/difft git diff";
+      gd        = "GIT_EXTERNAL_DIFF=${pkgs.difftastic}/bin/difft git diff";
+      gdt       = "git diff";
       gl        = "git l -10";
       gls       = "git ls-files | xargs wc -l";
       gm        = "git checkout main";
       gmp       = "git checkout main && git pull";
       gp        = "git pull";
       gs        = "git status";
+      gu        = "git update";
+      j         = "${pkgs.just}/bin/just";
       p         = "cd $(git rev-parse --show-toplevel)";
       grep      = "grep --color=auto";
       k         = "${pkgs.kubectl}/bin/kubectl";
